@@ -236,6 +236,8 @@ from .routes import user, product, address
 from .routes import admin
 
 from .routes import category
+from .routes import like
+from .routes import cart
 
 app = FastAPI()
 
@@ -254,6 +256,9 @@ app.include_router(product.router)
 app.include_router(address.router)
 app.include_router(admin.router)
 app.include_router(category.router)
+app.include_router(like.router)
+app.include_router(cart.router)
+
 
 @app.get("/")
 def home():
