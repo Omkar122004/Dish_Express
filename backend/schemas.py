@@ -87,4 +87,35 @@ class AdminLogin(BaseModel):
 
 class Category(BaseModel):
     name: str
+
+
+
+class LikeCreate(BaseModel):
+    user_id: int
+    product_id: int
+
+
+class LikeResponse(BaseModel):
+    id: int
+    user_id: int
+    product_id: int
+
+    
+    
+
+
+class CartCreate(BaseModel):
+    user_id: int
+    product_id: int
+    quantity: int = 1
+
+
+class CartResponse(BaseModel):
+    id: int
+    user_id: int
+    product_id: int
+    quantity: int
+
+    
+
     
