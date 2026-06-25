@@ -261,10 +261,17 @@ def home():
         "message": "Dish Express Backend Running"
     }
 
+from pathlib import Path
+
+
+BASE_DIR = Path(__file__).resolve().parent
+
+UPLOAD_DIR = BASE_DIR / "uploads"
+
 app.mount(
     "/uploads",
-    StaticFiles(directory="uploads"),
-    name="uploads"
+    StaticFiles(directory=str(UPLOAD_DIR)),
+    name="uploads",
 )
 
 

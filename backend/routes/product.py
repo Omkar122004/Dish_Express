@@ -8,7 +8,16 @@ from ..database import SessionLocal
 
 router = APIRouter(prefix="/product", tags=["Product"])
 
-UPLOAD_DIR = "uploads"
+from pathlib import Path
+
+
+# backend folder
+BASE_DIR = Path(__file__).resolve().parent.parent
+
+# backend/uploads
+UPLOAD_DIR = BASE_DIR / "uploads"
+
+# Create uploads folder if it doesn't exist
 os.makedirs(UPLOAD_DIR, exist_ok=True)
 
 
@@ -34,7 +43,7 @@ def create_product(
 
     ext = image.filename.split(".")[-1]
     filename = f"{uuid.uuid4()}.{ext}"
-    image_path = os.path.join(UPLOAD_DIR, filename)
+    image_path = UPLOAD_DIR / filename
 
     with open(image_path, "wb") as buffer:shutil.copyfileobj(image.file, buffer)
 
@@ -148,10 +157,7 @@ def update_product(
         ext = image.filename.split(".")[-1]
         filename = f"{uuid.uuid4()}.{ext}"
 
-        image_path = os.path.join(
-            UPLOAD_DIR,
-            filename
-        )
+        image_path = UPLOAD_DIR / filename
 
         with open(image_path, "wb") as buffer:
             shutil.copyfileobj(image.file, buffer)
