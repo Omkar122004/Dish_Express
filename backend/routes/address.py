@@ -61,4 +61,4 @@ def delete_address(address_id: int, db: Session = Depends(get_db)):
     db.delete(addr)
     db.commit()
 
-    return {"message": "Deleted"}
+    return {"message": "Address deleted successfully"}

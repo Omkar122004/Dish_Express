@@ -220,16 +220,22 @@
 #         "message":"Address deleted"
 #     }
 
-
-
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+
 from .database import Base, engine
+
+from . import models
+
+from fastapi.staticfiles import StaticFiles
+
+
 
 from .routes import user, product, address
 
-from fastapi.middleware.cors import CORSMiddleware
+from .routes import admin
 
-
+from .routes import category
 
 app = FastAPI()
 
@@ -241,10 +247,24 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# create tables
 Base.metadata.create_all(bind=engine)
 
-# include routes
 app.include_router(user.router)
 app.include_router(product.router)
 app.include_router(address.router)
+app.include_router(admin.router)
+app.include_router(category.router)
+
+@app.get("/")
+def home():
+    return {
+        "message": "Dish Express Backend Running"
+    }
+
+app.mount(
+    "/uploads",
+    StaticFiles(directory="uploads"),
+    name="uploads"
+)
+
+
